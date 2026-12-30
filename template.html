@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0c101c" />
+    <meta
+      name="description"
+      content="Пройди по Биврёсту, исследуй три эпохи Асгарда и собери восемь печатей в мирах Иггдрасиля. Интерактивная 3D-прогулка с фоторежимом."
+    />
+    <title>ASGARD 2.0 · Живой Асгард</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <main id="viewer">
+      <canvas
+        id="scene"
+        aria-label="Трёхмерная сцена Асгарда. Вращайте мышью или проведите по экрану. Стрелки переключают локации."
+        tabindex="0"
+      ></canvas>
+      <div id="shade"></div>
+      <div id="pins"></div>
+      <header>
+        <button id="brand" title="К Золотому городу" aria-label="Вернуться к панораме Асгарда">
+          <i data-ico="crest"></i><span>ASGARD<small>THE REALM ETERNAL</small></span>
+        </button>
+        <nav aria-label="Параметры сцены">
+          <button class="circle" id="cameraBtn" data-action="lens" title="Фоторежим (P)" aria-label="Фоторежим" data-ico="photo"></button>
+          <button
+            class="circle"
+            id="audioBtn"
+            aria-label="Включить звук"
+            title="Включить звук (M)"
+            data-ico="off"
+            aria-pressed="false"
+          ></button>
+          <button
+            class="circle"
+            id="timeBtn"
+            aria-label="Время суток"
+            title="Время суток (T)"
+            data-ico="dusk"
+            aria-expanded="false"
+          ></button>
+          <button
+            class="circle"
+            id="optionsBtn"
+            aria-label="Настройки и управление"
+            title="Настройки и управление"
+            data-ico="gear"
+          ></button>
+          <button
+            class="circle"
+            id="fullBtn"
+            aria-label="На весь экран"
+            title="На весь экран (F)"
+            data-ico="full"
+          ></button>
+        </nav>
+        <div id="clock" role="group" aria-label="Выбор времени суток" hidden>
+          <button data-time="1"><i data-ico="sun"></i>День</button>
+          <button data-time="0"><i data-ico="dusk"></i>Закат</button>
+          <button data-time="2"><i data-ico="moon"></i>Ночь</button>
+          <button data-action="sky"><i data-ico="cloud"></i>Погода и часы</button>
+          <button data-action="eras"><i data-ico="history"></i>Эпохи</button>
+        </div>
+      </header>
+      <section id="dock">
+        <div class="commands left">
+          <button id="atlasBtn" class="plate"><i data-ico="map"></i>Карта</button>
+          <button id="walkBtn" class="circle" data-action="walk" title="Прогулка от первого лица (V)" aria-label="Пешком"><i data-ico="walk"></i><span>Пешком</span></button>
+          <button
+            id="flyBtn"
+            class="circle"
+            data-ico="flight"
+            title="Свободный полёт (W)"
+            aria-label="Свободный полёт"
+          ></button>
+        </div>
+        <div id="places">
+          <button
+            class="step"
+            id="prev"
+            data-ico="prev"
+            aria-label="Предыдущее место"
+            title="Предыдущее место"
+          ></button>
+          <div id="caption">
+            <div id="label" class="eyebrow"></div>
+            <h1>
+              <button id="nameBtn" title="Открыть описание">
+                <span id="placeName" aria-live="polite">Золотой город</span><i data-ico="info"></i>
+              </button>
+            </h1>
+            <div id="dots"></div>
+          </div>
+          <button
+            class="step"
+            id="next"
+            data-ico="next"
+            aria-label="Следующее место"
+            title="Следующее место"
+          ></button>
+        </div>
+        <div class="commands right">
+          <button
+            id="treeBtn"
+            class="circle"
+            data-ico="tree"
+            title="Иггдрасиль · девять миров (Y)"
+            aria-label="Иггдрасиль"
+          ></button>
+          <button id="tourBtn" class="plate gold"><i data-ico="play"></i>Облёт</button>
+        </div>
+      </section>
+      <div id="context"></div>
+      <div id="waypoint" hidden></div>
+      <aside id="cameraPanel" hidden aria-label="Фоторежим"></aside>
+      <div id="bifrostFade"></div>
+      <section id="modePanel" hidden></section>
+      <div id="pilot" hidden>
+        <span id="cross"></span>
+        <div class="pad">
+          <button data-key="KeyW" data-ico="up" aria-label="Вперёд"></button
+          ><button data-key="KeyA" data-ico="prev" aria-label="Влево"></button
+          ><button data-key="KeyS" data-ico="down" aria-label="Назад"></button
+          ><button data-key="KeyD" data-ico="next" aria-label="Вправо"></button>
+        </div>
+        <div class="lift">
+          <button data-key="KeyE" data-ico="up" aria-label="Выше"></button
+          ><button data-key="KeyQ" data-ico="down" aria-label="Ниже"></button>
+        </div>
+      </div>
+      <button id="returnUI" aria-label="Показать управление" class="circle" data-ico="eye" hidden></button>
+      <output id="toast" hidden></output>
+      <div id="veil"></div>
+    </main>
+    <dialog id="menu" aria-labelledby="heading">
+      <div id="paper">
+        <div id="menuTitle">
+          <div>
+            <p class="eyebrow" id="overline">Асгард</p>
+            <h2 id="heading"></h2>
+          </div>
+          <button class="circle" id="close" aria-label="Закрыть" data-ico="close"></button>
+        </div>
+        <div id="contents"></div>
+      </div>
+    </dialog>
+    <audio id="music" src="data:audio/mpeg;base64,ASG_MUSIC" preload="none" loop></audio>
+    <div id="loading">
+      <div>
+        <span data-ico="crest"></span><strong>ASGARD</strong>
+        <div id="bar"></div>
+        <p id="loadingText">Зажигаем Биврёст</p>
+      </div>
+    </div>
+    <noscript>Для прогулки по Асгарду включи JavaScript.</noscript>
+    <!--LICENSES-->
+    <script>
+      /*LOGIC*/
+    </script>
+  </body>
+</html>
